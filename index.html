@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Guía técnica de SEO IA con ejemplos de código</title>
+
+  <meta name="description" content="Guía técnica para preparar una web para buscadores y asistentes de inteligencia artificial mediante rastreo, datos estructurados, HTML semántico, entidades y medición.">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <link rel="canonical" href="https://www.ejemplo.com/guia-tecnica-seo-ia/">
+
+  <style>
+    :root {
+      --navy: #061b33;
+      --navy-soft: #0a2d50;
+      --blue: #0878d1;
+      --blue-light: #eaf5ff;
+      --cyan: #11a7c7;
+      --green: #129b72;
+      --green-light: #eafaf4;
+      --orange: #e47b22;
+      --orange-light: #fff5e9;
+      --red: #c94444;
+      --red-light: #fff0f0;
+      --text: #243442;
+      --muted: #637381;
+      --border: #dbe5ec;
+      --background: #f2f6f9;
+      --white: #ffffff;
+      --code: #071726;
+      --shadow: 0 16px 42px rgba(11, 40, 65, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--navy-soft);
+    }
+
+    .page {
+      padding: 30px 18px 70px;
+    }
+
+    .article {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 76px 62px 70px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(17, 167, 199, 0.34), transparent 25%),
+        linear-gradient(135deg, #041426 0%, #082f55 55%, #075f83 100%);
+      color: var(--white);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -100px;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 45px rgba(255, 255, 255, 0.04),
+        0 0 0 90px rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 8px 15px;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 0 22px;
+      font-size: 50px;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      margin: 0;
+      color: #dff4ff;
+      font-size: 21px;
+      line-height: 1.6;
+    }
+
+    .content {
+      padding: 54px 62px 70px;
+    }
+
+    .summary {
+      margin-bottom: 36px;
+      padding: 28px 30px;
+      border-left: 5px solid var(--cyan);
+      border-radius: 12px;
+      background: var(--blue-light);
+      font-size: 19px;
+    }
+
+    .toc {
+      margin: 38px 0 48px;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: #f9fbfc;
+    }
+
+    .toc h2 {
+      margin-top: 0;
+      font-size: 25px;
+    }
+
+    .toc ol {
+      columns: 2;
+      column-gap: 42px;
+      margin-bottom: 0;
+    }
+
+    .toc li {
+      break-inside: avoid;
+      margin-bottom: 9px;
+    }
+
+    .toc a {
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      margin: 58px 0 20px;
+      color: var(--navy);
+      font-size: 33px;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+    }
+
+    h3 {
+      margin: 34px 0 14px;
+      color: var(--navy-soft);
+      font-size: 23px;
+      line-height: 1.35;
+    }
+
+    h4 {
+      margin: 26px 0 12px;
+      color: var(--blue);
+      font-size: 19px;
+    }
+
+    p {
+      margin: 0 0 20px;
+    }
+
+    ul,
+    ol {
+      margin: 18px 0 26px;
+      padding-left: 28px;
+    }
+
+    li {
+      margin-bottom: 9px;
+    }
+
+    strong {
+      color: #17374d;
+    }
+
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .key-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--white);
+      box-shadow: 0 7px 20px rgba(25, 57, 79, 0.06);
+    }
+
+    .key-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 39px;
+      height: 39px;
+      margin-bottom: 13px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .key-card h3 {
+      margin: 0 0 9px;
+      font-size: 20px;
+    }
+
+    .key-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .info-box,
+    .success-box,
+    .warning-box,
+    .danger-box {
+      margin: 30px 0;
+      padding: 27px 30px;
+      border-radius: 14px;
+    }
+
+    .info-box {
+      border-left: 5px solid var(--blue);
+      background: var(--blue-light);
+    }
+
+    .success-box {
+      border-left: 5px solid var(--green);
+      background: var(--green-light);
+    }
+
+    .warning-box {
+      border-left: 5px solid var(--orange);
+      background: var(--orange-light);
+    }
+
+    .danger-box {
+      border-left: 5px solid var(--red);
+      background: var(--red-light);
+    }
+
+    .info-box h3,
+    .success-box h3,
+    .warning-box h3,
+    .danger-box h3 {
+      margin-top: 0;
+    }
+
+    .code-block {
+      position: relative;
+      margin: 25px 0 32px;
+      overflow: hidden;
+      border: 1px solid #17364d;
+      border-radius: 14px;
+      background: var(--code);
+      box-shadow: 0 10px 26px rgba(0, 15, 28, 0.14);
+    }
+
+    .code-label {
+      padding: 10px 17px;
+      border-bottom: 1px solid #1f3a50;
+      background: #0b2235;
+      color: #9fdcff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    pre {
+      margin: 0;
+      padding: 22px;
+      overflow-x: auto;
+      color: #e5f3fc;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    p code,
+    li code {
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #edf2f5;
+      color: #123a57;
+      font-size: 0.93em;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin: 30px 0;
+    }
+
+    .comparison-card {
+      padding: 26px;
+      border-radius: 14px;
+    }
+
+    .comparison-card.good {
+      border: 1px solid #b8e5d4;
+      background: var(--green-light);
+    }
+
+    .comparison-card.bad {
+      border: 1px solid #f1c4c4;
+      background: var(--red-light);
+    }
+
+    .comparison-card h3 {
+      margin-top: 0;
+    }
+
+    .table-wrapper {
+      margin: 30px 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      background: var(--white);
+    }
+
+    th {
+      padding: 16px;
+      background: var(--navy-soft);
+      color: var(--white);
+      text-align: left;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f7fafc;
+    }
+
+    .steps {
+      counter-reset: step;
+      margin: 30px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      position: relative;
+      margin-bottom: 17px;
+      padding: 23px 23px 23px 76px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 5px 17px rgba(25, 57, 79, 0.05);
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 20px;
+      left: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      margin: 28px 0;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #f9fbfc;
+    }
+
+    .check-item {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .check-item::before {
+      content: "✓";
+      position: absolute;
+      top: 1px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cta {
+      margin-top: 52px;
+      padding: 42px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.14), transparent 23%),
+        linear-gradient(135deg, #062844 0%, #0878a0 100%);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .cta h2 {
+      margin: 0 0 15px;
+      color: var(--white);
+      font-size: 31px;
+    }
+
+    .cta p {
+      max-width: 780px;
+      margin: 0 auto 25px;
+      color: #dcf5ff;
+    }
+
+    .cta a {
+      display: inline-block;
+      padding: 14px 27px;
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--navy-soft);
+      text-decoration: none;
+    }
+
+    .cta a:hover {
+      background: #eaf8ff;
+    }
+
+    .faq-item {
+      margin-bottom: 18px;
+      padding: 24px 26px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #f9fbfc;
+    }
+
+    .faq-item h3 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .faq-item p {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      margin-top: 45px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .key-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toc ol {
+        columns: 1;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        padding: 0;
+      }
+
+      .article {
+        border-radius: 0;
+      }
+
+      .hero {
+        padding: 50px 24px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .content {
+        padding: 36px 23px 52px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .key-grid,
+      .comparison,
+      .checklist {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        padding: 34px 24px;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Guía técnica de SEO IA con ejemplos de código",
+    "description": "Guía técnica para preparar una web para buscadores y asistentes de inteligencia artificial.",
+    "inLanguage": "es",
+    "datePublished": "2026-07-17",
+    "dateModified": "2026-07-17",
+    "author": {
+      "@type": "Organization",
+      "name": "Roiting",
+      "url": "https://www.roiting.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Roiting",
+      "url": "https://www.roiting.com/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.ejemplo.com/guia-tecnica-seo-ia/"
+    }
+  }
+  </script>
+
+</head>
+
+<body>
+
+  <main class="page">
+
+```
+<article class="article">
+
+  <header class="hero">
+    <span class="hero-badge">SEO técnico · Inteligencia artificial · LLM</span>
+
+    <h1>Guía técnica de SEO IA con ejemplos de código</h1>
+
+    <p>
+      Cómo preparar una web para que buscadores, asistentes de inteligencia
+      artificial y sistemas de recuperación puedan rastrear, comprender y
+      utilizar correctamente su contenido.
+    </p>
+  </header>
+
+  <div class="content">
+
+    <section class="summary">
+      <strong>El SEO para inteligencia artificial no sustituye al SEO técnico.</strong>
+      Lo amplía. Una web debe seguir siendo rastreable, indexable, rápida, clara y
+      fiable antes de poder aspirar a aparecer como fuente en una respuesta
+      generativa.
+    </section>
+
+    <section class="key-grid" aria-label="Principios fundamentales">
+
+      <div class="key-card">
+        <span class="key-number">1</span>
+        <h3>Accesibilidad</h3>
+        <p>
+          Los robots deben poder acceder a las páginas importantes y recibir
+          contenido útil desde el HTML inicial.
+        </p>
+      </div>
+
+      <div class="key-card">
+        <span class="key-number">2</span>
+        <h3>Comprensión</h3>
+        <p>
+          La arquitectura, el HTML y los datos estructurados deben explicar
+          entidades, servicios y relaciones.
+        </p>
+      </div>
+
+      <div class="key-card">
+        <span class="key-number">3</span>
+        <h3>Confianza</h3>
+        <p>
+          El contenido debe incluir autores, fuentes, pruebas, fechas y afirmaciones
+          verificables.
+        </p>
+      </div>
+
+      <div class="key-card">
+        <span class="key-number">4</span>
+        <h3>Extracción</h3>
+        <p>
+          Las respuestas principales deben ser directas, estructuradas y fáciles
+          de localizar.
+        </p>
+      </div>
+
+      <div class="key-card">
+        <span class="key-number">5</span>
+        <h3>Autoridad</h3>
+        <p>
+          Las menciones y referencias externas refuerzan la credibilidad de la
+          empresa y sus especialistas.
+        </p>
+      </div>
+
+      <div class="key-card">
+        <span class="key-number">6</span>
+        <h3>Medición</h3>
+        <p>
+          Las visitas de asistentes deben conectarse con contactos, oportunidades,
+          pipeline e ingresos.
+        </p>
+      </div>
+
+    </section>
+
+    <nav class="toc" aria-label="Índice de contenidos">
+      <h2>Contenido de la guía</h2>
+
+      <ol>
+        <li><a href="#rastreo">Rastreo y respuestas HTTP</a></li>
+        <li><a href="#robots">Configuración de robots.txt</a></li>
+        <li><a href="#renderizado">Renderizado y JavaScript</a></li>
+        <li><a href="#arquitectura">Arquitectura y enlazado interno</a></li>
+        <li><a href="#html-semantico">HTML semántico</a></li>
+        <li><a href="#respuestas">Respuestas extraíbles</a></li>
+        <li><a href="#entidades">Entidades, autores y confianza</a></li>
+        <li><a href="#schema">Datos estructurados</a></li>
+        <li><a href="#imagenes">Imágenes y vídeos</a></li>
+        <li><a href="#rendimiento">Rendimiento y seguridad</a></li>
+        <li><a href="#analitica">Analítica y tráfico de IA</a></li>
+        <li><a href="#checklist">Checklist de implementación</a></li>
+      </ol>
+    </nav>
+
+    <section id="rastreo">
+
+      <h2>1. Garantizar el rastreo y las respuestas HTTP correctas</h2>
+
+      <p>
+        Una página no puede convertirse en fuente de información si los robots no
+        pueden acceder a ella. Las URLs importantes deben devolver una respuesta
+        estable, cargar sin autenticación y contener información suficiente.
+      </p>
+
+      <p>Comprueba la respuesta del servidor con:</p>
+
+      <div class="code-block">
+        <div class="code-label">Terminal</div>
+        <pre><code>curl -I https://www.ejemplo.com/servicio/</code></pre>
+      </div>
+
+      <p>Una respuesta pública normal debería ser similar a esta:</p>
+
+      <div class="code-block">
+        <div class="code-label">Respuesta HTTP</div>
+        <pre><code>HTTP/2 200
+```
+
+content-type: text/html; charset=UTF-8
+cache-control: public, max-age=3600</code></pre> </div>
+
+```
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Significado</th>
+              <th>Acción recomendada</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td><strong>200</strong></td>
+              <td>Contenido accesible.</td>
+              <td>Mantener la URL estable e indexable.</td>
+            </tr>
+
+            <tr>
+              <td><strong>301</strong></td>
+              <td>Redirección permanente.</td>
+              <td>Revisar que lleve a una página equivalente.</td>
+            </tr>
+
+            <tr>
+              <td><strong>403</strong></td>
+              <td>Acceso bloqueado.</td>
+              <td>Comprobar firewall, CDN y reglas para bots.</td>
+            </tr>
+
+            <tr>
+              <td><strong>404</strong></td>
+              <td>Página inexistente.</td>
+              <td>Recuperar, redirigir o eliminar enlaces internos.</td>
+            </tr>
+
+            <tr>
+              <td><strong>429</strong></td>
+              <td>Demasiadas solicitudes.</td>
+              <td>Ajustar límites de frecuencia para bots legítimos.</td>
+            </tr>
+
+            <tr>
+              <td><strong>5xx</strong></td>
+              <td>Error del servidor.</td>
+              <td>Revisar hosting, aplicaciones y base de datos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning-box">
+        <h3>No confíes únicamente en una prueba desde el navegador</h3>
+
+        <p>
+          La página puede cargar para una persona y devolver un bloqueo, un desafío
+          JavaScript o un error al robot. Los logs del servidor permiten comprobar
+          qué respuesta recibió realmente cada agente.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="robots">
+
+      <h2>2. Configurar robots.txt según el objetivo</h2>
+
+      <p>
+        Los robots relacionados con inteligencia artificial pueden realizar
+        funciones diferentes: búsqueda, recuperación bajo petición o entrenamiento.
+        No deben tratarse automáticamente como un único grupo.
+      </p>
+
+      <p>Ejemplo de configuración:</p>
+
+      <div class="code-block">
+        <div class="code-label">robots.txt</div>
+        <pre><code>User-agent: Googlebot
+```
+
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://www.ejemplo.com/sitemap.xml</code></pre> </div>
+
+```
+      <p>Esta configuración representa una decisión posible:</p>
+
+      <ul>
+        <li>Permitir el rastreo de Google y Bing.</li>
+        <li>Permitir el robot relacionado con búsqueda de OpenAI.</li>
+        <li>Bloquear el robot asociado al posible entrenamiento.</li>
+        <li>Declarar la ubicación del sitemap XML.</li>
+      </ul>
+
+      <div class="danger-box">
+        <h3>Robots.txt no protege información privada</h3>
+
+        <p>
+          No utilices este archivo para proteger documentos confidenciales,
+          paneles internos o datos personales. Las secciones privadas necesitan
+          autenticación y permisos reales.
+        </p>
+      </div>
+
+      <h3>Ejemplo de noindex</h3>
+
+      <p>
+        Cuando una página puede rastrearse, pero no debe indexarse, puede utilizarse:
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;meta name="robots" content="noindex, follow"&gt;</code></pre>
+      </div>
+
+      <p>
+        El robot debe poder acceder a la página para leer esta instrucción. Si la
+        URL está bloqueada en `robots.txt`, el sistema puede no procesar el
+        `noindex`.
+      </p>
+
+    </section>
+
+    <section id="renderizado">
+
+      <h2>3. Entregar contenido útil antes de ejecutar JavaScript</h2>
+
+      <p>
+        El contenido principal no debería depender exclusivamente de la ejecución
+        de scripts en el navegador.
+      </p>
+
+      <div class="comparison">
+
+        <div class="comparison-card bad">
+          <h3>Implementación débil</h3>
+
+          <div class="code-block">
+            <div class="code-label">HTML inicial</div>
+            <pre><code>&lt;body&gt;
+```
+
+<div id="app"></div>
+<script src="/app.js"></script>
+</body></code></pre> </div>
+
+```
+          <p>
+            El robot recibe una estructura casi vacía y debe ejecutar JavaScript
+            para descubrir el contenido.
+          </p>
+        </div>
+
+        <div class="comparison-card good">
+          <h3>Implementación más sólida</h3>
+
+          <div class="code-block">
+            <div class="code-label">HTML inicial</div>
+            <pre><code>&lt;main&gt;
+```
+
+<h1>Consultoría SEO para IA</h1>
+
+<p>
+Servicio para mejorar el rastreo,
+la comprensión y la citabilidad.
+</p>
+
+<a href="/contacto/">
+Solicitar análisis
+</a>
+</main></code></pre> </div>
+
+```
+          <p>
+            El contenido fundamental ya está disponible antes de cualquier
+            interacción.
+          </p>
+        </div>
+
+      </div>
+
+      <p>Las opciones técnicas pueden incluir:</p>
+
+      <ul>
+        <li>Renderizado del lado del servidor.</li>
+        <li>Generación estática.</li>
+        <li>Prerenderizado.</li>
+        <li>Regeneración incremental.</li>
+        <li>Mejora progresiva.</li>
+      </ul>
+
+      <div class="info-box">
+        <h3>Cómo comprobar el HTML inicial</h3>
+
+        <p>
+          Ejecuta `curl -L` o utiliza “Ver código fuente”. El título, el H1, la
+          descripción principal, los enlaces y los datos estructurados deberían
+          aparecer en la respuesta.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="arquitectura">
+
+      <h2>4. Crear una arquitectura clara y URLs estables</h2>
+
+      <p>
+        Una arquitectura lógica facilita que buscadores y sistemas de recuperación
+        comprendan los temas, servicios y relaciones de una web.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">Ejemplo de arquitectura</div>
+        <pre><code>Inicio
+```
+
+├── Servicios
+│   ├── SEO industrial
+│   ├── SEO para inteligencia artificial
+│   └── Generative Engine Optimization
+├── Sectores
+│   ├── Industria
+│   ├── Tecnología
+│   └── Logística
+├── Casos de éxito
+├── Guías y recursos
+├── Autores
+├── Empresa
+└── Contacto</code></pre> </div>
+
+```
+      <p>Utiliza rutas descriptivas:</p>
+
+      <div class="code-block">
+        <div class="code-label">URLs recomendadas</div>
+        <pre><code>https://www.ejemplo.com/seo-ia/
+```
+
+https://www.ejemplo.com/geo/
+https://www.ejemplo.com/seo-industrial/
+https://www.ejemplo.com/casos/visibilidad-llm/</code></pre> </div>
+
+```
+      <p>Evita parámetros innecesarios y URLs poco interpretables:</p>
+
+      <div class="code-block">
+        <div class="code-label">URL poco recomendable</div>
+        <pre><code>https://www.ejemplo.com/page.php?id=842&amp;type=9&amp;session=127</code></pre>
+      </div>
+
+      <h3>Canonical autorreferencial</h3>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;link
+```
+
+rel="canonical"
+href="https://www.ejemplo.com/seo-ia/"
+></code></pre> </div>
+
+```
+      <h3>Enlazado interno descriptivo</h3>
+
+      <div class="comparison">
+
+        <div class="comparison-card bad">
+          <h3>Anchor ambiguo</h3>
+
+          <div class="code-block">
+            <div class="code-label">HTML</div>
+            <pre><code>&lt;a href="/seo-ia/"&gt;
+```
+
+Más información
+</a></code></pre> </div> </div>
+
+```
+        <div class="comparison-card good">
+          <h3>Anchor descriptivo</h3>
+
+          <div class="code-block">
+            <div class="code-label">HTML</div>
+            <pre><code>&lt;a href="/seo-ia/"&gt;
+```
+
+Optimización para buscadores de IA
+</a></code></pre> </div> </div>
+
+```
+      </div>
+
+    </section>
+
+    <section id="html-semantico">
+
+      <h2>5. Utilizar HTML semántico</h2>
+
+      <p>
+        El HTML semántico explica qué función cumple cada bloque: artículo,
+        navegación, sección, tabla, autor o información complementaria.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">Estructura semántica</div>
+        <pre><code>&lt;article&gt;
+```
+
+<header>
+<h1>Guía técnica de SEO IA</h1>
+<p>Publicada por el equipo de Roiting.</p>
+</header>
+
+<nav aria-label="Índice">
+<a href="#rastreo">Rastreo</a>
+<a href="#schema">Datos estructurados</a>
+</nav>
+
+<section id="rastreo">
+<h2>Rastreo e indexación</h2>
+<p>...</p>
+</section>
+
+<aside>
+<h2>Sobre el autor</h2>
+<p>...</p>
+</aside>
+
+<footer>
+<p>Última revisión: julio de 2026.</p>
+</footer>
+
+</article></code></pre> </div>
+
+```
+      <p>Utiliza los elementos adecuados:</p>
+
+      <ul>
+        <li>`main` para el contenido principal.</li>
+        <li>`article` para una pieza independiente.</li>
+        <li>`section` para bloques temáticos.</li>
+        <li>`nav` para navegación.</li>
+        <li>`aside` para información complementaria.</li>
+        <li>`figure` y `figcaption` para recursos visuales.</li>
+        <li>`table` para datos tabulares reales.</li>
+      </ul>
+
+    </section>
+
+    <section id="respuestas">
+
+      <h2>6. Crear respuestas claras y fáciles de extraer</h2>
+
+      <p>
+        Las páginas deberían responder primero a la pregunta principal y ampliar
+        después el contexto, el proceso, los ejemplos y las limitaciones.
+      </p>
+
+      <h3>Ejemplo de respuesta directa</h3>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;section&gt;
+```
+
+<h2>¿Qué es el SEO para inteligencia artificial?</h2>
+
+<p>
+Es el conjunto de acciones técnicas, semánticas
+y de autoridad utilizadas para facilitar que una
+web sea descubierta, comprendida y utilizada como
+fuente por buscadores y asistentes de IA.
+</p>
+
+<p>
+La estrategia incluye rastreo, arquitectura,
+entidades, contenido original, datos estructurados
+y medición de referencias.
+</p>
+</section></code></pre> </div>
+
+```
+      <p>Una estructura recomendable es:</p>
+
+      <ol>
+        <li>Respuesta directa.</li>
+        <li>Explicación y contexto.</li>
+        <li>Proceso de implementación.</li>
+        <li>Ejemplos.</li>
+        <li>Limitaciones.</li>
+        <li>Fuentes.</li>
+        <li>Siguiente acción.</li>
+      </ol>
+
+      <div class="success-box">
+        <h3>Publica información propia</h3>
+
+        <p>
+          Los datos, metodologías, experimentos, plantillas, herramientas y casos
+          reales aportan más valor que una nueva reescritura de definiciones
+          disponibles en cientos de webs.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="entidades">
+
+      <h2>7. Identificar entidades, autores y responsables</h2>
+
+      <p>
+        Los sistemas necesitan distinguir correctamente empresas, personas,
+        productos, servicios y ubicaciones.
+      </p>
+
+      <p>Mantén coherencia en:</p>
+
+      <ul>
+        <li>Nombre comercial.</li>
+        <li>Razón social.</li>
+        <li>Dominio oficial.</li>
+        <li>Dirección y teléfono.</li>
+        <li>Logotipo.</li>
+        <li>Perfiles sociales.</li>
+        <li>Servicios.</li>
+        <li>Autores y revisores.</li>
+      </ul>
+
+      <h3>Bloque de autor</h3>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;aside class="author-box"&gt;
+```
+
+<h2>Sobre el autor</h2>
+
+<p>
+Álvaro Hernández es especialista en SEO técnico,
+SEO local y estrategias de visibilidad para
+buscadores y sistemas de inteligencia artificial.
+</p>
+
+<a href="/autores/alvaro-hernandez/">
+Consultar perfil del autor
+</a>
+</aside></code></pre> </div>
+
+```
+      <p>También puedes indicar:</p>
+
+      <ul>
+        <li>Fecha de publicación.</li>
+        <li>Fecha de revisión.</li>
+        <li>Especialista que revisó el contenido.</li>
+        <li>Metodología empleada.</li>
+        <li>Política de correcciones.</li>
+      </ul>
+
+    </section>
+
+    <section id="schema">
+
+      <h2>8. Implementar datos estructurados coherentes</h2>
+
+      <p>
+        Los datos estructurados reducen ambigüedad, pero deben coincidir con la
+        información visible en la página.
+      </p>
+
+      <h3>Organization</h3>
+
+      <div class="code-block">
+        <div class="code-label">JSON-LD</div>
+        <pre><code>{
+```
+
+"@context": "https://schema.org",
+"@type": "Organization",
+"@id": "https://www.roiting.com/#organization",
+"name": "Roiting",
+"legalName": "Roiting Marketing Online S.L.U.",
+"url": "https://www.roiting.com/",
+"logo": {
+"@type": "ImageObject",
+"url": "https://www.roiting.com/ruta-del-logo.png"
+},
+"sameAs": [
+"https://www.linkedin.com/company/roiting/"
+]
+}</code></pre> </div>
+
+```
+      <h3>Service</h3>
+
+      <div class="code-block">
+        <div class="code-label">JSON-LD</div>
+        <pre><code>{
+```
+
+"@context": "https://schema.org",
+"@type": "Service",
+"@id": "https://www.roiting.com/seo-ia/#service",
+"name": "SEO para inteligencia artificial",
+"serviceType": "Consultoría y estrategia SEO para IA",
+"provider": {
+"@id": "https://www.roiting.com/#organization"
+},
+"areaServed": [
+{
+"@type": "Country",
+"name": "España"
+},
+{
+"@type": "AdministrativeArea",
+"name": "Europa"
+}
+],
+"url": "https://www.roiting.com/seo-ia/"
+}</code></pre> </div>
+
+```
+      <h3>Article conectado con autor y organización</h3>
+
+      <div class="code-block">
+        <div class="code-label">JSON-LD</div>
+        <pre><code>{
+```
+
+"@context": "https://schema.org",
+"@type": "TechArticle",
+"@id": "https://www.ejemplo.com/guia-seo-ia/#article",
+"headline": "Guía técnica de SEO IA con ejemplos de código",
+"datePublished": "2026-07-17",
+"dateModified": "2026-07-17",
+"author": {
+"@type": "Person",
+"@id": "https://www.ejemplo.com/autores/alvaro/#person",
+"name": "Álvaro Hernández"
+},
+"publisher": {
+"@id": "https://www.roiting.com/#organization"
+},
+"mainEntityOfPage": {
+"@id": "https://www.ejemplo.com/guia-seo-ia/#webpage"
+}
+}</code></pre> </div>
+
+```
+      <div class="danger-box">
+        <h3>No marques información inexistente</h3>
+
+        <p>
+          Evita reseñas inventadas, precios falsos, autores inexistentes, preguntas
+          ocultas, premios no verificables o servicios que la empresa no presta.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="imagenes">
+
+      <h2>9. Optimizar imágenes, gráficos y vídeos</h2>
+
+      <p>
+        Los recursos visuales también deben tener contexto, nombres descriptivos y
+        alternativas accesibles.
+      </p>
+
+      <h3>Imagen optimizada</h3>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;figure&gt;
+```
+
+<img
+src="/imagenes/auditoria-seo-ia.webp"
+width="1200"
+height="800"
+loading="lazy"
+alt="Auditoría técnica de una web con errores de rastreo, entidades y datos estructurados"
+>
+
+<figcaption>
+Ejemplo de auditoría técnica para buscadores
+y asistentes de inteligencia artificial.
+</figcaption>
+
+</figure></code></pre> </div>
+
+```
+      <h3>Vídeo con transcripción</h3>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;section&gt;
+```
+
+<h2>Vídeo: cómo revisar robots.txt</h2>
+
+<video controls poster="/imagenes/robots-seo-ia.webp">
+<source src="/videos/robots-seo-ia.mp4" type="video/mp4">
+</video>
+
+<h3>Transcripción</h3>
+
+<p>
+En este vídeo analizamos cómo diferenciar
+los robots de búsqueda y entrenamiento...
+</p>
+</section></code></pre> </div>
+
+```
+      <p>
+        No incluyas información esencial únicamente dentro de una infografía o un
+        vídeo. Añade una explicación textual equivalente.
+      </p>
+
+    </section>
+
+    <section id="rendimiento">
+
+      <h2>10. Mejorar rendimiento, accesibilidad y seguridad</h2>
+
+      <p>
+        Una web rápida, estable y accesible facilita el rastreo y mejora la
+        experiencia de las personas.
+      </p>
+
+      <h3>Botón accesible</h3>
+
+      <div class="comparison">
+
+        <div class="comparison-card bad">
+          <h3>Sin nombre accesible</h3>
+
+          <div class="code-block">
+            <div class="code-label">HTML</div>
+            <pre><code>&lt;button&gt;
+```
+
+<svg>...</svg>
+</button></code></pre> </div> </div>
+
+```
+        <div class="comparison-card good">
+          <h3>Con nombre accesible</h3>
+
+          <div class="code-block">
+            <div class="code-label">HTML</div>
+            <pre><code>&lt;button aria-label="Solicitar auditoría SEO IA"&gt;
+```
+
+<svg aria-hidden="true">...</svg>
+</button></code></pre> </div> </div>
+
+```
+      </div>
+
+      <h3>Formulario etiquetado</h3>
+
+      <div class="code-block">
+        <div class="code-label">HTML</div>
+        <pre><code>&lt;form action="/enviar/" method="post"&gt;
+```
+
+<label for="empresa">Empresa</label>
+<input
+id="empresa"
+name="empresa"
+type="text"
+autocomplete="organization"
+required
+>
+
+<label for="email">Correo corporativo</label>
+<input
+id="email"
+name="email"
+type="email"
+autocomplete="email"
+required
+>
+
+<button type="submit">
+Solicitar análisis
+</button>
+
+</form></code></pre> </div>
+
+```
+      <p>Revisa además:</p>
+
+      <ul>
+        <li>Tiempo de respuesta del servidor.</li>
+        <li>Core Web Vitals.</li>
+        <li>Caché.</li>
+        <li>Compresión de imágenes.</li>
+        <li>Carga diferida.</li>
+        <li>Tamaño del JavaScript.</li>
+        <li>Funcionamiento móvil.</li>
+        <li>Reglas de firewall y CDN.</li>
+      </ul>
+
+      <div class="warning-box">
+        <h3>Evita bloquear robots legítimos mediante el CDN</h3>
+
+        <p>
+          Comprueba si los agentes reciben errores 403, 429 o desafíos JavaScript.
+          Valida su identidad antes de cambiar las reglas de seguridad.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="analitica">
+
+      <h2>11. Medir referencias y conversiones procedentes de IA</h2>
+
+      <p>
+        La visibilidad no debería evaluarse únicamente mediante menciones. Es
+        necesario conectar las visitas con contactos y resultados comerciales.
+      </p>
+
+      <h3>Evento de generación de lead</h3>
+
+      <div class="code-block">
+        <div class="code-label">JavaScript</div>
+        <pre><code>window.dataLayer = window.dataLayer || [];
+```
+
+window.dataLayer.push({
+event: "generate_lead",
+form_name: "seo_ia_audit",
+page_type: "service",
+lead_source: "organic_or_ai_referral"
+});</code></pre> </div>
+
+```
+      <h3>Segmento orientativo de referencias</h3>
+
+      <div class="code-block">
+        <div class="code-label">Expresión regular</div>
+        <pre><code>chatgpt|openai|perplexity|copilot|gemini|claude</code></pre>
+      </div>
+
+      <p>
+        Revisa las fuentes reales que aparecen en tu sistema analítico. Los
+        dominios, parámetros y métodos de referencia pueden cambiar.
+      </p>
+
+      <p>Indicadores recomendados:</p>
+
+      <ul>
+        <li>Sesiones procedentes de asistentes.</li>
+        <li>Páginas de entrada.</li>
+        <li>Tiempo de interacción.</li>
+        <li>Formularios.</li>
+        <li>Llamadas.</li>
+        <li>Descargas.</li>
+        <li>Leads cualificados.</li>
+        <li>Oportunidades.</li>
+        <li>Valor del pipeline.</li>
+        <li>Ventas e ingresos.</li>
+      </ul>
+
+      <h3>Análisis de logs</h3>
+
+      <div class="code-block">
+        <div class="code-label">Ejemplo de log</div>
+        <pre><code>203.0.113.10 - - [17/Jul/2026:09:30:12 +0200]
+```
+
+"GET /seo-ia/ HTTP/2.0" 200 48620
+"OAI-SearchBot/1.4"</code></pre> </div>
+
+```
+      <p>
+        No confíes solo en el nombre del agente. Los `user-agent` pueden
+        falsificarse. Contrasta la información con rangos de IP y documentación
+        oficial cuando esté disponible.
+      </p>
+
+    </section>
+
+    <section>
+
+      <h2>12. Notificar cambios mediante IndexNow</h2>
+
+      <p>
+        IndexNow permite avisar a los motores compatibles cuando una URL se crea,
+        modifica o elimina.
+      </p>
+
+      <div class="code-block">
+        <div class="code-label">Solicitud individual</div>
+        <pre><code>https://api.indexnow.org/indexnow
+```
+
+?url=https://www.ejemplo.com/guia-seo-ia/
+&key=CLAVE_INDEXNOW</code></pre> </div>
+
+```
+      <div class="code-block">
+        <div class="code-label">Solicitud múltiple en JSON</div>
+        <pre><code>{
+```
+
+"host": "[www.ejemplo.com](http://www.ejemplo.com)",
+"key": "CLAVE_INDEXNOW",
+"keyLocation": "https://www.ejemplo.com/CLAVE_INDEXNOW.txt",
+"urlList": [
+"https://www.ejemplo.com/seo-ia/",
+"https://www.ejemplo.com/geo/",
+"https://www.ejemplo.com/guia-seo-ia/"
+]
+}</code></pre> </div>
+
+```
+      <div class="info-box">
+        <h3>IndexNow no garantiza indexación</h3>
+
+        <p>
+          La herramienta comunica que una URL ha cambiado. El motor decide después
+          si la rastrea, indexa o muestra.
+        </p>
+      </div>
+
+    </section>
+
+    <section id="checklist">
+
+      <h2>Checklist técnica de SEO para inteligencia artificial</h2>
+
+      <div class="checklist">
+        <div class="check-item">Las páginas importantes devuelven HTTP 200.</div>
+        <div class="check-item">Robots.txt ha sido revisado.</div>
+        <div class="check-item">Los bots de búsqueda y entrenamiento se gestionan por separado.</div>
+        <div class="check-item">Las URLs prioritarias son indexables.</div>
+        <div class="check-item">El contenido principal está en el HTML inicial.</div>
+        <div class="check-item">Existe un sitemap XML actualizado.</div>
+        <div class="check-item">Las URLs canónicas son correctas.</div>
+        <div class="check-item">No existen páginas estratégicas huérfanas.</div>
+        <div class="check-item">La arquitectura diferencia servicios, sectores y recursos.</div>
+        <div class="check-item">Los enlaces internos utilizan anchors descriptivos.</div>
+        <div class="check-item">El HTML es semántico y accesible.</div>
+        <div class="check-item">Las respuestas principales aparecen al inicio.</div>
+        <div class="check-item">Los autores y revisores están identificados.</div>
+        <div class="check-item">La información corporativa es coherente.</div>
+        <div class="check-item">Los datos estructurados coinciden con el contenido visible.</div>
+        <div class="check-item">Las imágenes incluyen ALT y contexto.</div>
+        <div class="check-item">Los vídeos tienen transcripción.</div>
+        <div class="check-item">El servidor responde con rapidez.</div>
+        <div class="check-item">El firewall no bloquea robots legítimos.</div>
+        <div class="check-item">Las referencias de IA se miden en analítica.</div>
+        <div class="check-item">Los formularios están conectados con el CRM.</div>
+        <div class="check-item">Se mide pipeline, ventas y rentabilidad.</div>
+      </div>
+
+    </section>
+
+    <section>
+
+      <h2>Plan de implementación en 90 días</h2>
+
+      <ol class="steps">
+        <li>
+          <strong>Auditar acceso y rastreo:</strong> revisar respuestas HTTP,
+          robots.txt, sitemaps, bloqueos, canonicals y renderizado.
+        </li>
+
+        <li>
+          <strong>Corregir la arquitectura:</strong> definir páginas prioritarias,
+          eliminar duplicidades y reforzar el enlazado interno.
+        </li>
+
+        <li>
+          <strong>Mejorar páginas transaccionales:</strong> añadir respuestas
+          directas, servicios, procesos, pruebas, preguntas y llamadas a la acción.
+        </li>
+
+        <li>
+          <strong>Identificar entidades:</strong> reforzar empresa, autores,
+          revisores, servicios, sectores y perfiles corporativos.
+        </li>
+
+        <li>
+          <strong>Implementar datos estructurados:</strong> utilizar Organization,
+          Service, Article, BreadcrumbList y otros tipos aplicables.
+        </li>
+
+        <li>
+          <strong>Publicar información original:</strong> crear casos, estudios,
+          herramientas, procesos y ejemplos propios.
+        </li>
+
+        <li>
+          <strong>Mejorar accesibilidad y rendimiento:</strong> revisar HTML,
+          formularios, imágenes, vídeos, servidor y Core Web Vitals.
+        </li>
+
+        <li>
+          <strong>Trabajar autoridad externa:</strong> obtener menciones en medios,
+          asociaciones, comunidades y publicaciones temáticas.
+        </li>
+
+        <li>
+          <strong>Configurar medición:</strong> segmentar referencias de IA,
+          registrar leads y conectar resultados con el CRM.
+        </li>
+
+        <li>
+          <strong>Optimizar según negocio:</strong> reforzar las páginas y temas
+          que produzcan mejores contactos, oportunidades e ingresos.
+        </li>
+      </ol>
+
+    </section>
+
+    <section>
+
+      <h2>Preguntas frecuentes</h2>
+
+      <div class="faq-item">
+        <h3>¿Existe una etiqueta que garantice aparecer en ChatGPT?</h3>
+
+        <p>
+          No. La visibilidad depende de la accesibilidad, la calidad del contenido,
+          la comprensión de las entidades, la autoridad y los sistemas utilizados
+          por cada experiencia de búsqueda.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Los datos estructurados garantizan una cita?</h3>
+
+        <p>
+          No. Ayudan a describir la información, pero no sustituyen el contenido
+          útil, las pruebas ni las referencias externas.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Es obligatorio utilizar llms.txt?</h3>
+
+        <p>
+          No es un requisito universal. Puede tratarse como un recurso experimental,
+          pero no debe sustituir robots.txt, sitemaps, arquitectura, contenido y
+          autoridad.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Conviene bloquear todos los robots de IA?</h3>
+
+        <p>
+          Depende de los objetivos de la empresa. Debe diferenciarse entre robots
+          destinados a búsqueda, recuperación y entrenamiento antes de tomar una
+          decisión.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <h3>¿Cómo se mide el resultado?</h3>
+
+        <p>
+          Mediante referencias, páginas de entrada, formularios, llamadas, leads,
+          oportunidades, valor del pipeline y ventas atribuidas o asistidas.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="cta">
+      <h2>Convierte tu web en una fuente clara, accesible y verificable</h2>
+
+      <p>
+        Una estrategia técnica debe facilitar que buscadores, asistentes de IA y
+        usuarios encuentren información útil y puedan avanzar hacia una decisión
+        comercial.
+      </p>
+
+      <a href="https://www.roiting.com/seo-ia/" target="_blank" rel="noopener">
+        SEO IA
+      </a>
+    </section>
+
+    <footer class="footer">
+      Guía técnica sobre rastreo, arquitectura, entidades, datos estructurados,
+      accesibilidad y medición para buscadores y asistentes de inteligencia artificial.
+    </footer>
+
+  </div>
+
+</article>
+```
+
+  </main>
+
+</body>
+</html>
